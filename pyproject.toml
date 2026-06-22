@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "code-guardian"
+version = "0.1.0"
+description = "A CLI that wraps the Trivy security scanner to scan Git repositories and report findings."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Lilit Petrosyan" }]
+# Runtime dependencies are intentionally minimal (see README "Key decisions").
+# There are zero Python package dependencies; the only external requirements are
+# the `trivy`, `git`, and Graphviz `dot` binaries (all bundled in the Docker image).
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "pytest-asyncio>=0.23",
+  "mypy>=1.8",
+  "ruff>=0.4",
+]
+
+[project.scripts]
+code-guardian = "code_guardian.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

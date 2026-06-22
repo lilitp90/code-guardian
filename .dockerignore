@@ -1,0 +1,13 @@
+.venv/
+.git/
+.idea/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+reports/
+tests/
+*.egg-info/
+build/
+dist/
